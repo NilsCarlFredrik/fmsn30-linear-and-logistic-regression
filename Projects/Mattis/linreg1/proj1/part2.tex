@@ -1,0 +1,1038 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{lmodern}
+\usepackage{amssymb,amsmath}
+\usepackage{ifxetex,ifluatex}
+\ifnum 0\ifxetex 1\fi\ifluatex 1\fi=0 % if pdftex
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math}
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\hypersetup{
+  pdftitle={part2},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+\urlstyle{same} % disable monospaced font for URLs
+\usepackage[margin=1in]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.77,0.63,0.00}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{graphicx,grffile}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+
+\title{part2}
+\author{}
+\date{\vspace{-2.5em}}
+
+\begin{document}
+\maketitle
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{################ 0. (load data and packages) ##############}
+\KeywordTok{library}\NormalTok{(ggplot2)}
+
+\KeywordTok{load}\NormalTok{(}\StringTok{"Data/weather.rda"}\NormalTok{) }
+\KeywordTok{summary}\NormalTok{(weather)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##      month           year         monthnr          location        rain       
+##  1961-01:   2   Min.   :1945   Min.   : 1.000   Lund   :207   Min.   :  0.10  
+##  1961-02:   2   1st Qu.:1965   1st Qu.: 3.000   Uppsala:738   1st Qu.: 23.10  
+##  1961-03:   2   Median :1976   Median : 6.000   Abisko :146   Median : 38.10  
+##  1961-04:   2   Mean   :1978   Mean   : 6.476                 Mean   : 44.36  
+##  1961-05:   2   3rd Qu.:1991   3rd Qu.:10.000                 3rd Qu.: 59.15  
+##  1961-06:   2   Max.   :2019   Max.   :12.000                 Max.   :199.30  
+##  (Other):1079                                                                 
+##       temp            pressure     
+##  Min.   :-15.700   Min.   : 985.2  
+##  1st Qu.: -0.700   1st Qu.:1008.7  
+##  Median :  5.000   Median :1012.5  
+##  Mean   :  5.271   Mean   :1012.0  
+##  3rd Qu.: 11.950   3rd Qu.:1015.6  
+##  Max.   : 20.900   Max.   :1030.6  
+## 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{head}\NormalTok{(weather)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##     month year monthnr location rain temp pressure
+## 1 1961-01 1961       1     Lund 47.2 -0.1 1015.462
+## 2 1961-02 1961       2     Lund 46.6  2.9 1017.267
+## 3 1961-03 1961       3     Lund 50.2  5.3 1013.973
+## 4 1961-04 1961       4     Lund 27.5  8.0 1012.473
+## 5 1961-05 1961       5     Lund 82.6 10.9 1011.851
+## 6 1961-06 1961       6     Lund 84.2 16.7 1013.183
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{################ 2.1 Temperature again ##############}
+\CommentTok{################ 2 (a) ##############}
+
+\CommentTok{# fit log-linear model with summary and confindence interval}
+\NormalTok{model}\FloatTok{.1}\NormalTok{b <-}\StringTok{ }\KeywordTok{lm}\NormalTok{(}\KeywordTok{log}\NormalTok{(rain) }\OperatorTok{~}\StringTok{ }\NormalTok{temp, }\DataTypeTok{data =}\NormalTok{ weather)}
+\NormalTok{(sum.model}\FloatTok{.1}\NormalTok{b <-}\StringTok{ }\KeywordTok{summary}\NormalTok{(model}\FloatTok{.1}\NormalTok{b))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## lm(formula = log(rain) ~ temp, data = weather)
+## 
+## Residuals:
+##     Min      1Q  Median      3Q     Max 
+## -5.5974 -0.3795  0.1019  0.5161  1.4324 
+## 
+## Coefficients:
+##             Estimate Std. Error t value Pr(>|t|)    
+## (Intercept) 3.371602   0.026954  125.09   <2e-16 ***
+## temp        0.033374   0.002867   11.64   <2e-16 ***
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 0.7372 on 1089 degrees of freedom
+## Multiple R-squared:  0.1106, Adjusted R-squared:  0.1098 
+## F-statistic: 135.5 on 1 and 1089 DF,  p-value: < 2.2e-16
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{# The p-value for beta1=0 (temp) is <2e-16 << 0.05. }
+\CommentTok{# Yes, there is a signficant relationship.}
+\end{Highlighting}
+\end{Shaded}
+
+Does it look like there might be a strong linear relationship between
+temperature and pressure, that might cause problems?
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{################  2.2 Temperature and pressure ################ }
+\CommentTok{################ 2 (b) ##############}
+
+\CommentTok{# rain vs temp}
+\KeywordTok{ggplot}\NormalTok{(weather, }\KeywordTok{aes}\NormalTok{(}\DataTypeTok{x =}\NormalTok{ temp , }\DataTypeTok{y =}\NormalTok{ rain)) }\OperatorTok{+}\StringTok{ }\KeywordTok{geom_point}\NormalTok{() }\OperatorTok{+}\StringTok{ }\KeywordTok{geom_smooth}\NormalTok{(}\DataTypeTok{se =} \OtherTok{FALSE}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## `geom_smooth()` using method = 'gam' and formula 'y ~ s(x, bs = "cs")'
+\end{verbatim}
+
+\includegraphics{part2_files/figure-latex/unnamed-chunk-3-1.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{# pressure vs rain}
+\KeywordTok{ggplot}\NormalTok{(weather, }\KeywordTok{aes}\NormalTok{(}\DataTypeTok{x =}\NormalTok{ rain, }\DataTypeTok{y =}\NormalTok{ pressure)) }\OperatorTok{+}\StringTok{ }\KeywordTok{geom_point}\NormalTok{() }\OperatorTok{+}\StringTok{ }\KeywordTok{geom_smooth}\NormalTok{(}\DataTypeTok{se =} \OtherTok{FALSE}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## `geom_smooth()` using method = 'gam' and formula 'y ~ s(x, bs = "cs")'
+\end{verbatim}
+
+\includegraphics{part2_files/figure-latex/unnamed-chunk-3-2.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{# Some kind of relationship is apparent. }
+\KeywordTok{ggplot}\NormalTok{(weather, }\KeywordTok{aes}\NormalTok{(}\DataTypeTok{x =} \KeywordTok{log}\NormalTok{(rain), }\DataTypeTok{y =}\NormalTok{ pressure)) }\OperatorTok{+}\StringTok{ }\KeywordTok{geom_point}\NormalTok{() }\OperatorTok{+}\StringTok{ }\KeywordTok{geom_smooth}\NormalTok{(}\DataTypeTok{se =} \OtherTok{FALSE}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## `geom_smooth()` using method = 'gam' and formula 'y ~ s(x, bs = "cs")'
+\end{verbatim}
+
+\includegraphics{part2_files/figure-latex/unnamed-chunk-3-3.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{# It does seem to be a linear relationship between precipitation and air pressure.}
+
+\CommentTok{# temp vs pressure}
+\KeywordTok{ggplot}\NormalTok{(weather, }\KeywordTok{aes}\NormalTok{(}\DataTypeTok{x =}\NormalTok{ temp, }\DataTypeTok{y =}\NormalTok{ pressure)) }\OperatorTok{+}\StringTok{ }\KeywordTok{geom_point}\NormalTok{() }\OperatorTok{+}\StringTok{ }\KeywordTok{geom_smooth}\NormalTok{(}\DataTypeTok{se =} \OtherTok{FALSE}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## `geom_smooth()` using method = 'gam' and formula 'y ~ s(x, bs = "cs")'
+\end{verbatim}
+
+\includegraphics{part2_files/figure-latex/unnamed-chunk-3-4.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{# A linear relationship is apparent. This migh cause problem if the covariates in the system are not lineary independent.In a case of linear dependency the system lack an unique solution.}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{################ 2 (c) ##############}
+\CommentTok{# fit linear model}
+\NormalTok{model}\FloatTok{.2}\NormalTok{c <-}\StringTok{ }\KeywordTok{lm}\NormalTok{(}\KeywordTok{log}\NormalTok{(rain) }\OperatorTok{~}\StringTok{ }\NormalTok{temp }\OperatorTok{+}\StringTok{ }\NormalTok{pressure, }\DataTypeTok{data =}\NormalTok{ weather)}
+
+\CommentTok{# betas and conf.interval}
+\KeywordTok{cbind}\NormalTok{(}\DataTypeTok{beta =}\NormalTok{ model}\FloatTok{.2}\NormalTok{c}\OperatorTok{$}\NormalTok{coefficients, }\KeywordTok{confint}\NormalTok{(model}\FloatTok{.2}\NormalTok{c))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##                    beta       2.5 %      97.5 %
+## (Intercept) 61.90260760 54.92106690 68.88414831
+## temp         0.04044297  0.03533587  0.04555006
+## pressure    -0.05787306 -0.06477596 -0.05097015
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{# }
+\NormalTok{(sum.model}\FloatTok{.2}\NormalTok{c <-}\StringTok{ }\KeywordTok{summary}\NormalTok{(model}\FloatTok{.2}\NormalTok{c))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## lm(formula = log(rain) ~ temp + pressure, data = weather)
+## 
+## Residuals:
+##     Min      1Q  Median      3Q     Max 
+## -4.7411 -0.3406  0.0792  0.4662  1.8691 
+## 
+## Coefficients:
+##              Estimate Std. Error t value Pr(>|t|)    
+## (Intercept) 61.902608   3.558113   17.40   <2e-16 ***
+## temp         0.040443   0.002603   15.54   <2e-16 ***
+## pressure    -0.057873   0.003518  -16.45   <2e-16 ***
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 0.66 on 1088 degrees of freedom
+## Multiple R-squared:  0.2878, Adjusted R-squared:  0.2865 
+## F-statistic: 219.8 on 2 and 1088 DF,  p-value: < 2.2e-16
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{# The p-value for beta2=0 (pressure) is <2e-16 << 0.05.}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{################ 2 (d) ##############}
+
+\CommentTok{# basic residual analysis}
+\NormalTok{model}\FloatTok{.2}\NormalTok{c.pred <-}\StringTok{ }\KeywordTok{cbind}\NormalTok{(weather,}
+        \DataTypeTok{conf =} \KeywordTok{predict}\NormalTok{(model}\FloatTok{.2}\NormalTok{c, }\DataTypeTok{interval =} \StringTok{"confidence"}\NormalTok{),}
+        \DataTypeTok{pred =} \KeywordTok{predict}\NormalTok{(model}\FloatTok{.2}\NormalTok{c, }\DataTypeTok{interval =} \StringTok{"prediction"}\NormalTok{),}
+        \DataTypeTok{e =} \KeywordTok{residuals}\NormalTok{(model}\FloatTok{.2}\NormalTok{c))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Warning in predict.lm(model.2c, interval = "prediction"): predictions on current data refer to _future_ responses
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{head}\NormalTok{(model}\FloatTok{.2}\NormalTok{c.pred)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##     month year monthnr location rain temp pressure conf.fit conf.lwr conf.upr
+## 1 1961-01 1961       1     Lund 47.2 -0.1 1015.462 3.130652 3.075224 3.186081
+## 2 1961-02 1961       2     Lund 46.6  2.9 1017.267 3.147561 3.091489 3.203633
+## 3 1961-03 1961       3     Lund 50.2  5.3 1013.973 3.435232 3.393764 3.476699
+## 4 1961-04 1961       4     Lund 27.5  8.0 1012.473 3.631225 3.589671 3.672779
+## 5 1961-05 1961       5     Lund 82.6 10.9 1011.851 3.784553 3.735815 3.833290
+## 6 1961-06 1961       6     Lund 84.2 16.7 1013.183 3.941989 3.872322 4.011655
+##   pred.fit pred.lwr pred.upr          e
+## 1 3.130652 1.834501 4.426804  0.7237414
+## 2 3.147561 1.851382 4.443740  0.6940396
+## 3 3.435232 2.139602 4.730861  0.4807833
+## 4 3.631225 2.335592 4.926857 -0.3170389
+## 5 3.784553 2.488670 5.080435  0.6294571
+## 6 3.941989 2.645150 5.238827  0.4912061
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{lim.e}\FloatTok{.2}\NormalTok{c <-}\StringTok{ }\KeywordTok{max}\NormalTok{(}\KeywordTok{abs}\NormalTok{(model}\FloatTok{.2}\NormalTok{c.pred}\OperatorTok{$}\NormalTok{e)) }\OperatorTok{*}\StringTok{ }\KeywordTok{c}\NormalTok{(}\OperatorTok{-}\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{)}
+
+\CommentTok{# Residuals vs fitted values plot}
+\KeywordTok{ggplot}\NormalTok{(}\DataTypeTok{data =}\NormalTok{ model}\FloatTok{.2}\NormalTok{c.pred, }\KeywordTok{aes}\NormalTok{(}\DataTypeTok{x =}\NormalTok{ conf.fit, }\DataTypeTok{y =}\NormalTok{ e)) }\OperatorTok{+}
+\StringTok{  }\KeywordTok{geom_point}\NormalTok{() }\OperatorTok{+}
+\StringTok{  }\KeywordTok{expand_limits}\NormalTok{(}\DataTypeTok{y =}\NormalTok{ lim.e}\FloatTok{.2}\NormalTok{c) }\OperatorTok{+}
+\StringTok{  }\KeywordTok{geom_hline}\NormalTok{(}\DataTypeTok{yintercept =} \DecValTok{0}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{part2_files/figure-latex/unnamed-chunk-5-1.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{# Residuals vs temperature plot}
+\KeywordTok{ggplot}\NormalTok{(}\DataTypeTok{data =}\NormalTok{ model}\FloatTok{.2}\NormalTok{c.pred, }\KeywordTok{aes}\NormalTok{(}\DataTypeTok{x =}\NormalTok{ temp, }\DataTypeTok{y =}\NormalTok{ e)) }\OperatorTok{+}
+\StringTok{  }\KeywordTok{geom_point}\NormalTok{() }\OperatorTok{+}
+\StringTok{  }\KeywordTok{expand_limits}\NormalTok{(}\DataTypeTok{y =}\NormalTok{ lim.e}\FloatTok{.2}\NormalTok{c) }\OperatorTok{+}
+\StringTok{  }\KeywordTok{geom_hline}\NormalTok{(}\DataTypeTok{yintercept =} \DecValTok{0}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{part2_files/figure-latex/unnamed-chunk-5-2.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{# Residuals vs pressure plot}
+\KeywordTok{ggplot}\NormalTok{(}\DataTypeTok{data =}\NormalTok{ model}\FloatTok{.2}\NormalTok{c.pred, }\KeywordTok{aes}\NormalTok{(}\DataTypeTok{x =}\NormalTok{ pressure, }\DataTypeTok{y =}\NormalTok{ e)) }\OperatorTok{+}
+\StringTok{  }\KeywordTok{geom_point}\NormalTok{() }\OperatorTok{+}
+\StringTok{  }\KeywordTok{expand_limits}\NormalTok{(}\DataTypeTok{y =}\NormalTok{ lim.e}\FloatTok{.2}\NormalTok{c) }\OperatorTok{+}
+\StringTok{  }\KeywordTok{geom_hline}\NormalTok{(}\DataTypeTok{yintercept =} \DecValTok{0}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{part2_files/figure-latex/unnamed-chunk-5-3.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{# QQ-plot}
+\KeywordTok{ggplot}\NormalTok{(}\DataTypeTok{data =}\NormalTok{ model}\FloatTok{.2}\NormalTok{c.pred, }\KeywordTok{aes}\NormalTok{(}\DataTypeTok{sample =}\NormalTok{ e)) }\OperatorTok{+}
+\StringTok{  }\KeywordTok{geom_qq}\NormalTok{() }\OperatorTok{+}
+\StringTok{  }\KeywordTok{geom_qq_line}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{part2_files/figure-latex/unnamed-chunk-5-4.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{###### same plots for model 1b:#########}
+\NormalTok{model}\FloatTok{.1}\NormalTok{b <-}\StringTok{ }\KeywordTok{lm}\NormalTok{(}\KeywordTok{log}\NormalTok{(rain) }\OperatorTok{~}\StringTok{ }\NormalTok{temp, }\DataTypeTok{data =}\NormalTok{ weather)}
+\NormalTok{model}\FloatTok{.1}\NormalTok{b.pred <-}\StringTok{ }\KeywordTok{cbind}\NormalTok{(weather,}
+        \DataTypeTok{conf =} \KeywordTok{predict}\NormalTok{(model}\FloatTok{.1}\NormalTok{b, }\DataTypeTok{interval =} \StringTok{"confidence"}\NormalTok{),}
+        \DataTypeTok{pred =} \KeywordTok{predict}\NormalTok{(model}\FloatTok{.1}\NormalTok{b, }\DataTypeTok{interval =} \StringTok{"prediction"}\NormalTok{),}
+        \DataTypeTok{e =} \KeywordTok{residuals}\NormalTok{(model}\FloatTok{.1}\NormalTok{b))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Warning in predict.lm(model.1b, interval = "prediction"): predictions on current data refer to _future_ responses
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{lim.e}\FloatTok{.1}\NormalTok{b <-}\StringTok{ }\KeywordTok{max}\NormalTok{(}\KeywordTok{abs}\NormalTok{(model}\FloatTok{.1}\NormalTok{b.pred}\OperatorTok{$}\NormalTok{e)) }\OperatorTok{*}\StringTok{ }\KeywordTok{c}\NormalTok{(}\OperatorTok{-}\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{)}
+
+\CommentTok{# Residuals vs y-hat and plot}
+\KeywordTok{ggplot}\NormalTok{(}\DataTypeTok{data =}\NormalTok{ model}\FloatTok{.1}\NormalTok{b.pred, }\KeywordTok{aes}\NormalTok{(}\DataTypeTok{x =}\NormalTok{ conf.fit, }\DataTypeTok{y =}\NormalTok{ e)) }\OperatorTok{+}
+\StringTok{  }\KeywordTok{geom_point}\NormalTok{() }\OperatorTok{+}
+\StringTok{  }\KeywordTok{expand_limits}\NormalTok{(}\DataTypeTok{y =}\NormalTok{ lim.e}\FloatTok{.1}\NormalTok{b) }\OperatorTok{+}
+\StringTok{  }\KeywordTok{geom_hline}\NormalTok{(}\DataTypeTok{yintercept =} \DecValTok{0}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{part2_files/figure-latex/unnamed-chunk-5-5.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{# Residuals vs temperature plot}
+\KeywordTok{ggplot}\NormalTok{(}\DataTypeTok{data =}\NormalTok{ model}\FloatTok{.1}\NormalTok{b.pred, }\KeywordTok{aes}\NormalTok{(}\DataTypeTok{x =}\NormalTok{ temp, }\DataTypeTok{y =}\NormalTok{ e)) }\OperatorTok{+}
+\StringTok{  }\KeywordTok{geom_point}\NormalTok{() }\OperatorTok{+}
+\StringTok{  }\KeywordTok{expand_limits}\NormalTok{(}\DataTypeTok{y =}\NormalTok{ lim.e}\FloatTok{.1}\NormalTok{b) }\OperatorTok{+}
+\StringTok{  }\KeywordTok{geom_hline}\NormalTok{(}\DataTypeTok{yintercept =} \DecValTok{0}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{part2_files/figure-latex/unnamed-chunk-5-6.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{# Residuals vs pressure plot}
+\KeywordTok{ggplot}\NormalTok{(}\DataTypeTok{data =}\NormalTok{ model}\FloatTok{.1}\NormalTok{b.pred, }\KeywordTok{aes}\NormalTok{(}\DataTypeTok{x =}\NormalTok{ pressure, }\DataTypeTok{y =}\NormalTok{ e)) }\OperatorTok{+}
+\StringTok{  }\KeywordTok{geom_point}\NormalTok{() }\OperatorTok{+}
+\StringTok{  }\KeywordTok{expand_limits}\NormalTok{(}\DataTypeTok{y =}\NormalTok{ lim.e}\FloatTok{.1}\NormalTok{b) }\OperatorTok{+}
+\StringTok{  }\KeywordTok{geom_hline}\NormalTok{(}\DataTypeTok{yintercept =} \DecValTok{0}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{part2_files/figure-latex/unnamed-chunk-5-7.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{# QQ-plot}
+\KeywordTok{ggplot}\NormalTok{(}\DataTypeTok{data =}\NormalTok{ model}\FloatTok{.1}\NormalTok{b.pred, }\KeywordTok{aes}\NormalTok{(}\DataTypeTok{sample =}\NormalTok{ e)) }\OperatorTok{+}
+\StringTok{  }\KeywordTok{geom_qq}\NormalTok{() }\OperatorTok{+}
+\StringTok{  }\KeywordTok{geom_qq_line}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{part2_files/figure-latex/unnamed-chunk-5-8.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{### HAVE THEY IMPROVED?}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{################ 2 (e) ##############}
+
+\CommentTok{#Explain how, according to this model, the precipitation changes when the temperature increases by 1 ◦C, on average. Compare with the result in 1.(d). Are the results substantially different?}
+
+\CommentTok{#Back to original scale}
+\CommentTok{# Model 1b: log(rain) = beta0 + beta1*temp + beta2*pressure}
+\CommentTok{# Then we get rain = exp(beta0) * (exp(beta1))^temp * (exp(beta2))^pressure }
+
+\CommentTok{# B-estimates of model 1b}
+\KeywordTok{cbind}\NormalTok{(}\DataTypeTok{beta =}\NormalTok{ model}\FloatTok{.2}\NormalTok{c}\OperatorTok{$}\NormalTok{coefficients, }\KeywordTok{confint}\NormalTok{(model}\FloatTok{.2}\NormalTok{c))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##                    beta       2.5 %      97.5 %
+## (Intercept) 61.90260760 54.92106690 68.88414831
+## temp         0.04044297  0.03533587  0.04555006
+## pressure    -0.05787306 -0.06477596 -0.05097015
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{# B-estimates adjusted to original scale. This shows: exp(beta0), exp(beta1) and exp(beta2)}
+\KeywordTok{cbind}\NormalTok{(}\DataTypeTok{expbeta =} \KeywordTok{exp}\NormalTok{(model}\FloatTok{.2}\NormalTok{c}\OperatorTok{$}\NormalTok{coefficients), }\KeywordTok{exp}\NormalTok{(}\KeywordTok{confint}\NormalTok{(model}\FloatTok{.2}\NormalTok{c)))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##                  expbeta        2.5 %       97.5 %
+## (Intercept) 7.655277e+26 7.110764e+23 8.241486e+29
+## temp        1.041272e+00 1.035968e+00 1.046603e+00
+## pressure    9.437697e-01 9.372774e-01 9.503070e-01
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{# Accroding to model 2c, the expected precipitation increases by 4.1272 % when temperature increases by 1 ◦C (on average).}
+\CommentTok{# This is slightly more than in model 1b (1.033937).}
+\CommentTok{# Comparison in conf.int:}
+\CommentTok{#     low       high}
+\CommentTok{# 1b: 1.028136  1.03977}
+\CommentTok{# 2c: 1.035968  1.046603}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{################ 2 (f) ##############}
+\CommentTok{# According to model 2c, the expected precipitation decreases by 68.57172 % (mm) when the air pressure increases by 20 hPa (on average).}
+
+\CommentTok{#Conf int}
+\CommentTok{#                 expbeta        2.5 %       97.5 %}
+\CommentTok{# pressure    9.437697e-01 9.372774e-01 9.503070e-01    }
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{############### 2 (g) #################}
+
+\CommentTok{# Our model: rain = exp(beta0) * (exp(beta1))^temp * (exp(beta2))^pressure}
+\CommentTok{# Now we set temp to 5*C and pressure at 1000 hPa and 1020 hPa and calculate estimates with conf intervals.}
+
+\NormalTok{x <-}\StringTok{ }\KeywordTok{data.frame}\NormalTok{(}\DataTypeTok{temp =} \KeywordTok{c}\NormalTok{(}\DecValTok{5}\NormalTok{,}\DecValTok{5}\NormalTok{),}\DataTypeTok{pressure =} \KeywordTok{c}\NormalTok{(}\DecValTok{1000}\NormalTok{,}\DecValTok{1020}\NormalTok{))}
+\KeywordTok{cbind}\NormalTok{(x, }\KeywordTok{exp}\NormalTok{(}\KeywordTok{predict}\NormalTok{(model}\FloatTok{.2}\NormalTok{c, x, }\DataTypeTok{interval =} \StringTok{"confidence"}\NormalTok{)))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##   temp pressure      fit      lwr      upr
+## 1    5     1000 68.83869 62.81783 75.43663
+## 2    5     1020 21.63484 20.21553 23.15379
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{######### 2 (e) ##########}
+
+\CommentTok{# Fit a model with interaction term temp*pressure is added.}
+
+\NormalTok{(model}\FloatTok{.2}\NormalTok{h.prefit <-}\StringTok{ }\KeywordTok{lm}\NormalTok{(}\KeywordTok{log}\NormalTok{(rain) }\OperatorTok{~}\StringTok{ }\NormalTok{temp }\OperatorTok{+}\StringTok{ }\NormalTok{pressure }\OperatorTok{+}\StringTok{ }\NormalTok{temp}\OperatorTok{*}\NormalTok{pressure, }\DataTypeTok{data =}\NormalTok{ weather))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## lm(formula = log(rain) ~ temp + pressure + temp * pressure, data = weather)
+## 
+## Coefficients:
+##   (Intercept)           temp       pressure  temp:pressure  
+##     61.041369       3.271798      -0.057009      -0.003191
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{(sum.model}\FloatTok{.2}\NormalTok{h.prefit <-}\StringTok{ }\KeywordTok{summary}\NormalTok{(model}\FloatTok{.2}\NormalTok{h.prefit))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## lm(formula = log(rain) ~ temp + pressure + temp * pressure, data = weather)
+## 
+## Residuals:
+##     Min      1Q  Median      3Q     Max 
+## -4.8632 -0.3287  0.0856  0.4500  1.6308 
+## 
+## Coefficients:
+##                 Estimate Std. Error t value Pr(>|t|)    
+## (Intercept)   61.0413685  3.4905278  17.488  < 2e-16 ***
+## temp           3.2717976  0.4813345   6.797 1.75e-11 ***
+## pressure      -0.0570093  0.0034513 -16.518  < 2e-16 ***
+## temp:pressure -0.0031910  0.0004753  -6.713 3.06e-11 ***
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 0.647 on 1087 degrees of freedom
+## Multiple R-squared:  0.3161, Adjusted R-squared:  0.3143 
+## F-statistic: 167.5 on 3 and 1087 DF,  p-value: < 2.2e-16
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{cbind}\NormalTok{(}\DataTypeTok{beta =}\NormalTok{ model}\FloatTok{.2}\NormalTok{h.prefit}\OperatorTok{$}\NormalTok{coefficients, }\KeywordTok{confint}\NormalTok{(model}\FloatTok{.2}\NormalTok{h.prefit))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##                       beta        2.5 %       97.5 %
+## (Intercept)   61.041368504 54.192433567 67.890303441
+## temp           3.271797594  2.327347658  4.216247530
+## pressure      -0.057009277 -0.063781200 -0.050237355
+## temp:pressure -0.003190993 -0.004123633 -0.002258353
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{# refit with temp*I(pressure-1012)}
+
+\NormalTok{model}\FloatTok{.2}\NormalTok{h <-}\StringTok{ }\KeywordTok{lm}\NormalTok{(}\KeywordTok{log}\NormalTok{(rain) }\OperatorTok{~}\StringTok{ }\NormalTok{temp }\OperatorTok{+}\StringTok{ }\KeywordTok{I}\NormalTok{(pressure}\DecValTok{-1012}\NormalTok{) }\OperatorTok{+}\StringTok{ }\NormalTok{temp}\OperatorTok{*}\KeywordTok{I}\NormalTok{(pressure}\DecValTok{-1012}\NormalTok{), }\DataTypeTok{data =}\NormalTok{ weather)}
+\NormalTok{(sum.model}\FloatTok{.2}\NormalTok{h <-}\StringTok{ }\KeywordTok{summary}\NormalTok{(model}\FloatTok{.2}\NormalTok{h))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## lm(formula = log(rain) ~ temp + I(pressure - 1012) + temp * I(pressure - 
+##     1012), data = weather)
+## 
+## Residuals:
+##     Min      1Q  Median      3Q     Max 
+## -4.8632 -0.3287  0.0856  0.4500  1.6308 
+## 
+## Coefficients:
+##                           Estimate Std. Error t value Pr(>|t|)    
+## (Intercept)              3.3479801  0.0238350 140.465  < 2e-16 ***
+## temp                     0.0425128  0.0025702  16.541  < 2e-16 ***
+## I(pressure - 1012)      -0.0570093  0.0034513 -16.518  < 2e-16 ***
+## temp:I(pressure - 1012) -0.0031910  0.0004753  -6.713 3.06e-11 ***
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 0.647 on 1087 degrees of freedom
+## Multiple R-squared:  0.3161, Adjusted R-squared:  0.3143 
+## F-statistic: 167.5 on 3 and 1087 DF,  p-value: < 2.2e-16
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{cbind}\NormalTok{(}\DataTypeTok{beta =}\NormalTok{ model}\FloatTok{.2}\NormalTok{h}\OperatorTok{$}\NormalTok{coefficients, }\KeywordTok{confint}\NormalTok{(model}\FloatTok{.2}\NormalTok{h))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##                                 beta        2.5 %       97.5 %
+## (Intercept)              3.347980118  3.301212341  3.394747895
+## temp                     0.042512772  0.037469652  0.047555891
+## I(pressure - 1012)      -0.057009277 -0.063781200 -0.050237355
+## temp:I(pressure - 1012) -0.003190993 -0.004123633 -0.002258353
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{############### 2.(j) ###########}
+
+\CommentTok{# basic residual analysis}
+\NormalTok{model}\FloatTok{.2}\NormalTok{h.pred <-}\StringTok{ }\KeywordTok{cbind}\NormalTok{(weather,}
+        \DataTypeTok{conf =} \KeywordTok{predict}\NormalTok{(model}\FloatTok{.2}\NormalTok{h, }\DataTypeTok{interval =} \StringTok{"confidence"}\NormalTok{),}
+        \DataTypeTok{pred =} \KeywordTok{predict}\NormalTok{(model}\FloatTok{.2}\NormalTok{h, }\DataTypeTok{interval =} \StringTok{"prediction"}\NormalTok{),}
+        \DataTypeTok{e =} \KeywordTok{residuals}\NormalTok{(model}\FloatTok{.2}\NormalTok{h))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Warning in predict.lm(model.2h, interval = "prediction"): predictions on current data refer to _future_ responses
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{head}\NormalTok{(model}\FloatTok{.2}\NormalTok{h.pred)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##     month year monthnr location rain temp pressure conf.fit conf.lwr conf.upr
+## 1 1961-01 1961       1     Lund 47.2 -0.1 1015.462 3.147447 3.092887 3.202007
+## 2 1961-02 1961       2     Lund 46.6  2.9 1017.267 3.122281 3.066817 3.177745
+## 3 1961-03 1961       3     Lund 50.2  5.3 1013.973 3.427442 3.386726 3.468158
+## 4 1961-04 1961       4     Lund 27.5  8.0 1012.473 3.649015 3.607947 3.690083
+## 5 1961-05 1961       5     Lund 82.6 10.9 1011.851 3.825089 3.775862 3.874315
+## 6 1961-06 1961       6     Lund 84.2 16.7 1013.183 3.927423 3.858993 3.995853
+##   pred.fit pred.lwr pred.upr          e
+## 1 3.147447 1.876764 4.418130  0.7069472
+## 2 3.122281 1.851559 4.393004  0.7193193
+## 3 3.427442 2.157278 4.697606  0.4885732
+## 4 3.649015 2.378839 4.919190 -0.3348287
+## 5 3.825089 2.554623 5.095554  0.5889210
+## 6 3.927423 2.656069 5.198777  0.5057718
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{lim.e}\FloatTok{.2}\NormalTok{h <-}\StringTok{ }\KeywordTok{max}\NormalTok{(}\KeywordTok{abs}\NormalTok{(model}\FloatTok{.2}\NormalTok{h.pred}\OperatorTok{$}\NormalTok{e)) }\OperatorTok{*}\StringTok{ }\KeywordTok{c}\NormalTok{(}\OperatorTok{-}\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{)}
+
+\CommentTok{# Residuals vs fitted values plot}
+\KeywordTok{ggplot}\NormalTok{(}\DataTypeTok{data =}\NormalTok{ model}\FloatTok{.2}\NormalTok{h.pred, }\KeywordTok{aes}\NormalTok{(}\DataTypeTok{x =}\NormalTok{ conf.fit, }\DataTypeTok{y =}\NormalTok{ e)) }\OperatorTok{+}
+\StringTok{  }\KeywordTok{geom_point}\NormalTok{() }\OperatorTok{+}
+\StringTok{  }\KeywordTok{expand_limits}\NormalTok{(}\DataTypeTok{y =}\NormalTok{ lim.e}\FloatTok{.2}\NormalTok{h) }\OperatorTok{+}
+\StringTok{  }\KeywordTok{geom_hline}\NormalTok{(}\DataTypeTok{yintercept =} \DecValTok{0}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{part2_files/figure-latex/unnamed-chunk-10-1.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{# Residuals vs temperature plot}
+\KeywordTok{ggplot}\NormalTok{(}\DataTypeTok{data =}\NormalTok{ model}\FloatTok{.2}\NormalTok{h.pred, }\KeywordTok{aes}\NormalTok{(}\DataTypeTok{x =}\NormalTok{ temp, }\DataTypeTok{y =}\NormalTok{ e)) }\OperatorTok{+}
+\StringTok{  }\KeywordTok{geom_point}\NormalTok{() }\OperatorTok{+}
+\StringTok{  }\KeywordTok{expand_limits}\NormalTok{(}\DataTypeTok{y =}\NormalTok{ lim.e}\FloatTok{.2}\NormalTok{h) }\OperatorTok{+}
+\StringTok{  }\KeywordTok{geom_hline}\NormalTok{(}\DataTypeTok{yintercept =} \DecValTok{0}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{part2_files/figure-latex/unnamed-chunk-10-2.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{# Residuals vs pressure plot}
+\KeywordTok{ggplot}\NormalTok{(}\DataTypeTok{data =}\NormalTok{ model}\FloatTok{.2}\NormalTok{h.pred, }\KeywordTok{aes}\NormalTok{(}\DataTypeTok{x =}\NormalTok{ pressure, }\DataTypeTok{y =}\NormalTok{ e)) }\OperatorTok{+}
+\StringTok{  }\KeywordTok{geom_point}\NormalTok{() }\OperatorTok{+}
+\StringTok{  }\KeywordTok{expand_limits}\NormalTok{(}\DataTypeTok{y =}\NormalTok{ lim.e}\FloatTok{.2}\NormalTok{h) }\OperatorTok{+}
+\StringTok{  }\KeywordTok{geom_hline}\NormalTok{(}\DataTypeTok{yintercept =} \DecValTok{0}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{part2_files/figure-latex/unnamed-chunk-10-3.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{# QQ-plot}
+\KeywordTok{ggplot}\NormalTok{(}\DataTypeTok{data =}\NormalTok{ model}\FloatTok{.2}\NormalTok{h.pred, }\KeywordTok{aes}\NormalTok{(}\DataTypeTok{sample =}\NormalTok{ e)) }\OperatorTok{+}
+\StringTok{  }\KeywordTok{geom_qq}\NormalTok{() }\OperatorTok{+}
+\StringTok{  }\KeywordTok{geom_qq_line}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{part2_files/figure-latex/unnamed-chunk-10-4.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{###### same plots for model 1b:#########}
+\NormalTok{model}\FloatTok{.1}\NormalTok{b <-}\StringTok{ }\KeywordTok{lm}\NormalTok{(}\KeywordTok{log}\NormalTok{(rain) }\OperatorTok{~}\StringTok{ }\NormalTok{temp, }\DataTypeTok{data =}\NormalTok{ weather)}
+\NormalTok{model}\FloatTok{.1}\NormalTok{b.pred <-}\StringTok{ }\KeywordTok{cbind}\NormalTok{(weather,}
+        \DataTypeTok{conf =} \KeywordTok{predict}\NormalTok{(model}\FloatTok{.1}\NormalTok{b, }\DataTypeTok{interval =} \StringTok{"confidence"}\NormalTok{),}
+        \DataTypeTok{pred =} \KeywordTok{predict}\NormalTok{(model}\FloatTok{.1}\NormalTok{b, }\DataTypeTok{interval =} \StringTok{"prediction"}\NormalTok{),}
+        \DataTypeTok{e =} \KeywordTok{residuals}\NormalTok{(model}\FloatTok{.1}\NormalTok{b))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Warning in predict.lm(model.1b, interval = "prediction"): predictions on current data refer to _future_ responses
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{lim.e}\FloatTok{.1}\NormalTok{b <-}\StringTok{ }\KeywordTok{max}\NormalTok{(}\KeywordTok{abs}\NormalTok{(model}\FloatTok{.1}\NormalTok{b.pred}\OperatorTok{$}\NormalTok{e)) }\OperatorTok{*}\StringTok{ }\KeywordTok{c}\NormalTok{(}\OperatorTok{-}\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{)}
+
+\CommentTok{# Residuals vs y-hat and plot}
+\KeywordTok{ggplot}\NormalTok{(}\DataTypeTok{data =}\NormalTok{ model}\FloatTok{.1}\NormalTok{b.pred, }\KeywordTok{aes}\NormalTok{(}\DataTypeTok{x =}\NormalTok{ conf.fit, }\DataTypeTok{y =}\NormalTok{ e)) }\OperatorTok{+}
+\StringTok{  }\KeywordTok{geom_point}\NormalTok{() }\OperatorTok{+}
+\StringTok{  }\KeywordTok{expand_limits}\NormalTok{(}\DataTypeTok{y =}\NormalTok{ lim.e}\FloatTok{.1}\NormalTok{b) }\OperatorTok{+}
+\StringTok{  }\KeywordTok{geom_hline}\NormalTok{(}\DataTypeTok{yintercept =} \DecValTok{0}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{part2_files/figure-latex/unnamed-chunk-10-5.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{# Residuals vs temperature plot}
+\KeywordTok{ggplot}\NormalTok{(}\DataTypeTok{data =}\NormalTok{ model}\FloatTok{.1}\NormalTok{b.pred, }\KeywordTok{aes}\NormalTok{(}\DataTypeTok{x =}\NormalTok{ temp, }\DataTypeTok{y =}\NormalTok{ e)) }\OperatorTok{+}
+\StringTok{  }\KeywordTok{geom_point}\NormalTok{() }\OperatorTok{+}
+\StringTok{  }\KeywordTok{expand_limits}\NormalTok{(}\DataTypeTok{y =}\NormalTok{ lim.e}\FloatTok{.1}\NormalTok{b) }\OperatorTok{+}
+\StringTok{  }\KeywordTok{geom_hline}\NormalTok{(}\DataTypeTok{yintercept =} \DecValTok{0}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{part2_files/figure-latex/unnamed-chunk-10-6.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{# Residuals vs pressure plot}
+\KeywordTok{ggplot}\NormalTok{(}\DataTypeTok{data =}\NormalTok{ model}\FloatTok{.1}\NormalTok{b.pred, }\KeywordTok{aes}\NormalTok{(}\DataTypeTok{x =}\NormalTok{ pressure, }\DataTypeTok{y =}\NormalTok{ e)) }\OperatorTok{+}
+\StringTok{  }\KeywordTok{geom_point}\NormalTok{() }\OperatorTok{+}
+\StringTok{  }\KeywordTok{expand_limits}\NormalTok{(}\DataTypeTok{y =}\NormalTok{ lim.e}\FloatTok{.1}\NormalTok{b) }\OperatorTok{+}
+\StringTok{  }\KeywordTok{geom_hline}\NormalTok{(}\DataTypeTok{yintercept =} \DecValTok{0}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{part2_files/figure-latex/unnamed-chunk-10-7.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{# QQ-plot}
+\KeywordTok{ggplot}\NormalTok{(}\DataTypeTok{data =}\NormalTok{ model}\FloatTok{.1}\NormalTok{b.pred, }\KeywordTok{aes}\NormalTok{(}\DataTypeTok{sample =}\NormalTok{ e)) }\OperatorTok{+}
+\StringTok{  }\KeywordTok{geom_qq}\NormalTok{() }\OperatorTok{+}
+\StringTok{  }\KeywordTok{geom_qq_line}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{part2_files/figure-latex/unnamed-chunk-10-8.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{####### 2.(k) #########}
+
+\CommentTok{# model is now log(rain) = beta0 + beta1*temp + beta1*I(pressure-1012) + beta3*temp*I(temp-1012)}
+
+
+\KeywordTok{cbind}\NormalTok{(}\DataTypeTok{beta =}\NormalTok{ model}\FloatTok{.2}\NormalTok{h}\OperatorTok{$}\NormalTok{coefficients, }\KeywordTok{confint}\NormalTok{(model}\FloatTok{.2}\NormalTok{h))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##                                 beta        2.5 %       97.5 %
+## (Intercept)              3.347980118  3.301212341  3.394747895
+## temp                     0.042512772  0.037469652  0.047555891
+## I(pressure - 1012)      -0.057009277 -0.063781200 -0.050237355
+## temp:I(pressure - 1012) -0.003190993 -0.004123633 -0.002258353
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{cbind}\NormalTok{(}\DataTypeTok{expbeta =} \KeywordTok{exp}\NormalTok{(model}\FloatTok{.2}\NormalTok{h}\OperatorTok{$}\NormalTok{coefficients), }\KeywordTok{exp}\NormalTok{(}\KeywordTok{confint}\NormalTok{(model}\FloatTok{.2}\NormalTok{h)))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##                            expbeta      2.5 %     97.5 %
+## (Intercept)             28.4452196 27.1455286 29.8071380
+## temp                     1.0434294  1.0381805  1.0487048
+## I(pressure - 1012)       0.9445853  0.9382103  0.9510037
+## temp:I(pressure - 1012)  0.9968141  0.9958849  0.9977442
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{# the rain increases by }
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{######## 2.(l) ##########}
+\NormalTok{x <-}\StringTok{ }\KeywordTok{data.frame}\NormalTok{(}\DataTypeTok{temp =} \KeywordTok{c}\NormalTok{(}\DecValTok{10}\NormalTok{,}\OperatorTok{-}\DecValTok{10}\NormalTok{,}\DecValTok{10}\NormalTok{,}\OperatorTok{-}\DecValTok{10}\NormalTok{),}\DataTypeTok{pressure =} \KeywordTok{c}\NormalTok{(}\DecValTok{1000}\NormalTok{,}\DecValTok{1000}\NormalTok{,}\DecValTok{1020}\NormalTok{,}\DecValTok{1020}\NormalTok{))}
+\KeywordTok{cbind}\NormalTok{(x, }\KeywordTok{exp}\NormalTok{(}\KeywordTok{predict}\NormalTok{(model}\FloatTok{.2}\NormalTok{h, x, }\DataTypeTok{interval =} \StringTok{"confidence"}\NormalTok{)))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##   temp pressure       fit       lwr       upr
+## 1   10     1000 126.48684 108.55471 147.38119
+## 2  -10     1000  25.12955  21.41261  29.49171
+## 3   10     1020  21.36500  19.48577  23.42548
+## 4  -10     1020  15.21159  13.34506  17.33918
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{######## 2.(m) ##########}
+
+\CommentTok{# no. of observations in each loc}
+
+\KeywordTok{data.frame}\NormalTok{(}\KeywordTok{table}\NormalTok{(weather}\OperatorTok{$}\NormalTok{location))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##      Var1 Freq
+## 1    Lund  207
+## 2 Uppsala  738
+## 3  Abisko  146
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{####### 2.(n) ############}
+
+\NormalTok{my.data =}\StringTok{ }\NormalTok{weather}
+\NormalTok{my.data}\OperatorTok{$}\NormalTok{location <-}\StringTok{ }\KeywordTok{relevel}\NormalTok{(weather}\OperatorTok{$}\NormalTok{location, }\StringTok{"Uppsala"}\NormalTok{)}
+\NormalTok{model}\FloatTok{.2}\NormalTok{n <-}\StringTok{ }\KeywordTok{lm}\NormalTok{(}\KeywordTok{log}\NormalTok{(rain) }\OperatorTok{~}\StringTok{ }\NormalTok{temp }\OperatorTok{+}\StringTok{ }\KeywordTok{I}\NormalTok{(pressure}\DecValTok{-1012}\NormalTok{) }\OperatorTok{+}\StringTok{ }\NormalTok{temp}\OperatorTok{*}\KeywordTok{I}\NormalTok{(pressure}\DecValTok{-1012}\NormalTok{) }\OperatorTok{+}\StringTok{ }\NormalTok{location, }\DataTypeTok{data =}\NormalTok{ my.data)}
+\NormalTok{(sum.model}\FloatTok{.2}\NormalTok{n <-}\StringTok{ }\KeywordTok{summary}\NormalTok{(model}\FloatTok{.2}\NormalTok{n))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## lm(formula = log(rain) ~ temp + I(pressure - 1012) + temp * I(pressure - 
+##     1012) + location, data = my.data)
+## 
+## Residuals:
+##     Min      1Q  Median      3Q     Max 
+## -4.7938 -0.3086  0.0623  0.4007  1.6144 
+## 
+## Coefficients:
+##                           Estimate Std. Error t value Pr(>|t|)    
+## (Intercept)              3.3913013  0.0264193 128.364  < 2e-16 ***
+## temp                     0.0346847  0.0025092  13.823  < 2e-16 ***
+## I(pressure - 1012)      -0.0658602  0.0033244 -19.811  < 2e-16 ***
+## locationLund             0.3406855  0.0486733   6.999 4.49e-12 ***
+## locationAbisko          -0.5112770  0.0584571  -8.746  < 2e-16 ***
+## temp:I(pressure - 1012) -0.0029452  0.0004537  -6.492 1.29e-10 ***
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 0.6077 on 1085 degrees of freedom
+## Multiple R-squared:  0.3977, Adjusted R-squared:  0.395 
+## F-statistic: 143.3 on 5 and 1085 DF,  p-value: < 2.2e-16
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{cbind}\NormalTok{(}\DataTypeTok{beta =}\NormalTok{ model}\FloatTok{.2}\NormalTok{n}\OperatorTok{$}\NormalTok{coefficients, }\KeywordTok{confint}\NormalTok{(model}\FloatTok{.2}\NormalTok{n))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##                                 beta        2.5 %       97.5 %
+## (Intercept)              3.391301335  3.339462535  3.443140134
+## temp                     0.034684736  0.029761372  0.039608100
+## I(pressure - 1012)      -0.065860152 -0.072383230 -0.059337074
+## locationLund             0.340685545  0.245181167  0.436189923
+## locationAbisko          -0.511277048 -0.625978812 -0.396575285
+## temp:I(pressure - 1012) -0.002945236 -0.003835445 -0.002055026
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{#### 2.(p) #####}
+
+\CommentTok{# Residuals and QQs}
+
+\CommentTok{# basic residual analysis}
+\NormalTok{model}\FloatTok{.2}\NormalTok{n.pred <-}\StringTok{ }\KeywordTok{cbind}\NormalTok{(weather,}
+        \DataTypeTok{conf =} \KeywordTok{predict}\NormalTok{(model}\FloatTok{.2}\NormalTok{n, }\DataTypeTok{interval =} \StringTok{"confidence"}\NormalTok{),}
+        \DataTypeTok{pred =} \KeywordTok{predict}\NormalTok{(model}\FloatTok{.2}\NormalTok{n, }\DataTypeTok{interval =} \StringTok{"prediction"}\NormalTok{),}
+        \DataTypeTok{e =} \KeywordTok{residuals}\NormalTok{(model}\FloatTok{.2}\NormalTok{n))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Warning in predict.lm(model.2n, interval = "prediction"): predictions on current data refer to _future_ responses
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{head}\NormalTok{(model}\FloatTok{.2}\NormalTok{n.pred)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##     month year monthnr location rain temp pressure conf.fit conf.lwr conf.upr
+## 1 1961-01 1961       1     Lund 47.2 -0.1 1015.462 3.501506 3.408670 3.594342
+## 2 1961-02 1961       2     Lund 46.6  2.9 1017.267 3.440726 3.351255 3.530196
+## 3 1961-03 1961       3     Lund 50.2  5.3 1013.973 3.755066 3.671227 3.838906
+## 4 1961-04 1961       4     Lund 27.5  8.0 1012.473 3.967138 3.882880 4.051396
+## 5 1961-05 1961       5     Lund 82.6 10.9 1011.851 4.124692 4.037112 4.212272
+## 6 1961-06 1961       6     Lund 84.2 16.7 1013.183 4.175085 4.080914 4.269255
+##   pred.fit pred.lwr pred.upr          e
+## 1 3.501506 2.305435 4.697577  0.3528877
+## 2 3.440726 2.244911 4.636540  0.4008750
+## 3 3.755066 2.559660 4.950473  0.1609488
+## 4 3.967138 2.771702 5.162574 -0.6529523
+## 5 4.124692 2.929018 5.320367  0.2893174
+## 6 4.175085 2.978909 5.371260  0.2581102
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{lim.e}\FloatTok{.2}\NormalTok{n <-}\StringTok{ }\KeywordTok{max}\NormalTok{(}\KeywordTok{abs}\NormalTok{(model}\FloatTok{.2}\NormalTok{n.pred}\OperatorTok{$}\NormalTok{e)) }\OperatorTok{*}\StringTok{ }\KeywordTok{c}\NormalTok{(}\OperatorTok{-}\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{)}
+
+\CommentTok{# Residuals vs fitted values plot}
+\KeywordTok{ggplot}\NormalTok{(}\DataTypeTok{data =}\NormalTok{ model}\FloatTok{.2}\NormalTok{n.pred, }\KeywordTok{aes}\NormalTok{(}\DataTypeTok{x =}\NormalTok{ conf.fit, }\DataTypeTok{y =}\NormalTok{ e)) }\OperatorTok{+}
+\StringTok{  }\KeywordTok{geom_point}\NormalTok{() }\OperatorTok{+}
+\StringTok{  }\KeywordTok{expand_limits}\NormalTok{(}\DataTypeTok{y =}\NormalTok{ lim.e}\FloatTok{.2}\NormalTok{n) }\OperatorTok{+}
+\StringTok{  }\KeywordTok{geom_hline}\NormalTok{(}\DataTypeTok{yintercept =} \DecValTok{0}\NormalTok{)}\OperatorTok{+}
+\StringTok{  }\KeywordTok{facet_wrap}\NormalTok{(}\OperatorTok{~}\StringTok{ }\NormalTok{location)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{part2_files/figure-latex/unnamed-chunk-15-1.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{# Residuals vs temperature plot}
+\KeywordTok{ggplot}\NormalTok{(}\DataTypeTok{data =}\NormalTok{ model}\FloatTok{.2}\NormalTok{n.pred, }\KeywordTok{aes}\NormalTok{(}\DataTypeTok{x =}\NormalTok{ temp, }\DataTypeTok{y =}\NormalTok{ e)) }\OperatorTok{+}
+\StringTok{  }\KeywordTok{geom_point}\NormalTok{() }\OperatorTok{+}
+\StringTok{  }\KeywordTok{expand_limits}\NormalTok{(}\DataTypeTok{y =}\NormalTok{ lim.e}\FloatTok{.2}\NormalTok{n) }\OperatorTok{+}
+\StringTok{  }\KeywordTok{geom_hline}\NormalTok{(}\DataTypeTok{yintercept =} \DecValTok{0}\NormalTok{)}\OperatorTok{+}
+\StringTok{  }\KeywordTok{facet_wrap}\NormalTok{(}\OperatorTok{~}\StringTok{ }\NormalTok{location)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{part2_files/figure-latex/unnamed-chunk-15-2.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{# Residuals vs pressure plot}
+\KeywordTok{ggplot}\NormalTok{(}\DataTypeTok{data =}\NormalTok{ model}\FloatTok{.2}\NormalTok{n.pred, }\KeywordTok{aes}\NormalTok{(}\DataTypeTok{x =}\NormalTok{ pressure, }\DataTypeTok{y =}\NormalTok{ e)) }\OperatorTok{+}
+\StringTok{  }\KeywordTok{geom_point}\NormalTok{() }\OperatorTok{+}
+\StringTok{  }\KeywordTok{expand_limits}\NormalTok{(}\DataTypeTok{y =}\NormalTok{ lim.e}\FloatTok{.2}\NormalTok{n) }\OperatorTok{+}
+\StringTok{  }\KeywordTok{geom_hline}\NormalTok{(}\DataTypeTok{yintercept =} \DecValTok{0}\NormalTok{)}\OperatorTok{+}
+\StringTok{  }\KeywordTok{facet_wrap}\NormalTok{(}\OperatorTok{~}\StringTok{ }\NormalTok{location)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{part2_files/figure-latex/unnamed-chunk-15-3.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{# QQ-plot for all locations}
+\KeywordTok{ggplot}\NormalTok{(}\DataTypeTok{data =}\NormalTok{ model}\FloatTok{.2}\NormalTok{n.pred, }\KeywordTok{aes}\NormalTok{(}\DataTypeTok{sample =}\NormalTok{ e)) }\OperatorTok{+}
+\StringTok{  }\KeywordTok{geom_qq}\NormalTok{() }\OperatorTok{+}
+\StringTok{  }\KeywordTok{geom_qq_line}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{part2_files/figure-latex/unnamed-chunk-15-4.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{# QQ-plot fpr locations separately}
+\KeywordTok{ggplot}\NormalTok{(}\DataTypeTok{data =}\NormalTok{ model}\FloatTok{.2}\NormalTok{n.pred, }\KeywordTok{aes}\NormalTok{(}\DataTypeTok{sample =}\NormalTok{ e)) }\OperatorTok{+}
+\StringTok{  }\KeywordTok{geom_qq}\NormalTok{() }\OperatorTok{+}
+\StringTok{  }\KeywordTok{geom_qq_line}\NormalTok{()}\OperatorTok{+}
+\StringTok{  }\KeywordTok{facet_wrap}\NormalTok{(}\OperatorTok{~}\StringTok{ }\NormalTok{location)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{part2_files/figure-latex/unnamed-chunk-15-5.pdf}
+
+\end{document}
